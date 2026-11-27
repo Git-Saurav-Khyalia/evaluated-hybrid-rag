@@ -20,3 +20,16 @@ EMBED_MAX_RETRIES = int(os.getenv("EMBED_MAX_RETRIES", "6"))
 CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "1000"))      # characters
 CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "150"))  # characters
 MIN_CHUNK_CHARS = 50  # skip near-empty page fragments
+
+# --- Phase 2: generation / retrieval ---
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+GROQ_BASE_URL = "https://api.groq.com/openai/v1"
+TOP_K = int(os.getenv("TOP_K", "5"))
+MIN_SCORE = float(os.getenv("MIN_SCORE", "0.0"))  # 0 disables the retrieval-score refusal guard
+MAX_ANSWER_TOKENS = int(os.getenv("MAX_ANSWER_TOKENS", "600"))
+
+# USD per 1M tokens (override in .env if pricing changes)
+PRICE_GROQ_INPUT_PER_M = float(os.getenv("PRICE_GROQ_INPUT_PER_M", "0.59"))
+PRICE_GROQ_OUTPUT_PER_M = float(os.getenv("PRICE_GROQ_OUTPUT_PER_M", "0.79"))
+PRICE_EMBED_PER_M = float(os.getenv("PRICE_EMBED_PER_M", "0.15"))
