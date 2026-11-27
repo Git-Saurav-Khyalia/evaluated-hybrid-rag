@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# data artifacts
+data/rag.db
+data/rag.db-journal
+data/raw/*.pdf
+evals/results/*.json
+!data/raw/.gitkeep
+!evals/results/.gitkeep
