@@ -23,7 +23,7 @@ MIN_CHUNK_CHARS = 50  # skip near-empty page fragments
 
 # --- Phase 2: generation / retrieval ---
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
-GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 GROQ_BASE_URL = "https://api.groq.com/openai/v1"
 TOP_K = int(os.getenv("TOP_K", "5"))
 MIN_SCORE = float(os.getenv("MIN_SCORE", "0.0"))  # 0 disables the retrieval-score refusal guard
@@ -33,3 +33,8 @@ MAX_ANSWER_TOKENS = int(os.getenv("MAX_ANSWER_TOKENS", "600"))
 PRICE_GROQ_INPUT_PER_M = float(os.getenv("PRICE_GROQ_INPUT_PER_M", "0.59"))
 PRICE_GROQ_OUTPUT_PER_M = float(os.getenv("PRICE_GROQ_OUTPUT_PER_M", "0.79"))
 PRICE_EMBED_PER_M = float(os.getenv("PRICE_EMBED_PER_M", "0.15"))
+
+# --- Phase 3: eval ---
+GROQ_REASONING_EFFORT = os.getenv("GROQ_REASONING_EFFORT", "low")  # "" for non-reasoning models
+JUDGE_MODEL = os.getenv("JUDGE_MODEL", GROQ_MODEL)
+JUDGE_MAX_TOKENS = int(os.getenv("JUDGE_MAX_TOKENS", "1500"))

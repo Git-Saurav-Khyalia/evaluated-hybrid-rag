@@ -12,3 +12,6 @@ data/raw/*.pdf
 evals/results/*.json
 !data/raw/.gitkeep
 !evals/results/.gitkeep
+
+evals/results/*.jsonl
+!evals/results/baseline*.json

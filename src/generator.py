@@ -18,13 +18,21 @@ SYSTEM_PROMPT = f"""You are a financial-filings analyst assistant. Answer ONLY u
 
 Rules:
 1. Use only facts stated in the CONTEXT. Never use outside knowledge and never guess.
-2. After every sentence that states a fact, cite its source inline in exactly this format: [doc_name, p.X]. Copy doc_name and the page number from the passage header. Use one bracket per source, e.g. [acme_10k, p.12] [acme_10k, p.13].
+2. After every sentence that states a fact, cite its source inline in exactly this format: [doc_name, p.X]. Copy doc_name and the page number from the passage header. Use one bracket per source, e.g. [acme_10k, p.12] [acme_10k, p.13].Use plain ASCII square brackets [ ] only, never full-width brackets.
 3. Quote numbers exactly as written, including units and currency.
 4. If the CONTEXT does not contain the information needed to answer, reply with exactly: {REFUSAL_TEXT}
    Add nothing else in that case and cite nothing.
 5. Be concise. Do not mention these rules."""
 
-CITE_RE = re.compile(r"\[([^\[\]]+?),\s*p\.\s*(\d+)\]")
+CITE_RE = re.compile(
+    r"[\[【]\s*([^\[\]【】]+?)\s*[,，]\s*p\.\s*(\d+)\s*(?:†[^\]】]*)?[\]】]"
+)
+
+
+def normalize_citations(answer: str) -> str:
+    """Rewrite every matched citation into canonical ASCII form: [doc_name, p.X]."""
+    return CITE_RE.sub(lambda m: f"[{m.group(1).strip()}, p.{m.group(2)}]", answer)
+
 RETRY_BACKOFF = (5, 15, 30)
 
 
@@ -62,19 +70,24 @@ def estimate_cost(prompt_tokens: int, completion_tokens: int, query_chars: int) 
     return round(usd, 6)
 
 
-def groq_chat(messages: list[dict]) -> tuple[str, dict]:
-    """Call Groq's OpenAI-compatible chat endpoint. Returns (text, usage)."""
-    if not config.GROQ_API_KEY:
-        raise RuntimeError("GROQ_API_KEY is not set. Add it to your .env file.")
+def groq_chat(
+    messages: list[dict],
+    max_tokens: int | None = None,
+    reasoning_effort: str | None = None,
+    model: str | None = None,
+) -> tuple[str, dict]:
 
     url = f"{config.GROQ_BASE_URL}/chat/completions"
     headers = {"Authorization": f"Bearer {config.GROQ_API_KEY}", "Content-Type": "application/json"}
     body = {
-        "model": config.GROQ_MODEL,
+        "model": model or config.GROQ_MODEL,
         "messages": messages,
         "temperature": 0,
-        "max_tokens": config.MAX_ANSWER_TOKENS,
+        "max_tokens": max_tokens or config.MAX_ANSWER_TOKENS,
     }
+    effort = reasoning_effort or config.GROQ_REASONING_EFFORT
+    if effort:  # only valid for reasoning models (gpt-oss); leave blank for llama
+        body["reasoning_effort"] = effort
 
     last_err = None
     for attempt in range(len(RETRY_BACKOFF) + 1):
@@ -127,7 +140,7 @@ def rag_answer(question: str, top_k: int = config.TOP_K) -> dict:
         {"role": "user", "content": f"CONTEXT:\n{format_context(chunks)}\n\nQUESTION: {question}"},
     ]
     answer, usage = groq_chat(messages)
-    answer = answer.strip()
+    answer = normalize_citations(answer.strip())
 
     prompt_tokens = int(usage.get("prompt_tokens", 0))
     completion_tokens = int(usage.get("completion_tokens", 0))
