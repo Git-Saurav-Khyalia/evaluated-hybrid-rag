@@ -11,6 +11,7 @@ import httpx
 
 from src import config
 from src.retriever import RetrievedChunk, retrieve
+from src.retriever import RetrievedChunk, retrieval_cost_usd, retrieve
 
 REFUSAL_TEXT = "I cannot answer this question from the provided documents."
 
@@ -60,14 +61,15 @@ def is_refusal(answer: str) -> bool:
     return REFUSAL_TEXT.lower() in answer.lower()
 
 
-def estimate_cost(prompt_tokens: int, completion_tokens: int, query_chars: int) -> float:
+def estimate_cost(prompt_tokens: int, completion_tokens: int, query_chars: int,
+                  retrieval_usd: float = 0.0) -> float:
     embed_tokens = max(1, query_chars // 4)
     usd = (
         prompt_tokens * config.PRICE_GROQ_INPUT_PER_M
         + completion_tokens * config.PRICE_GROQ_OUTPUT_PER_M
         + embed_tokens * config.PRICE_EMBED_PER_M
     ) / 1_000_000
-    return round(usd, 6)
+    return round(usd + retrieval_usd, 6)
 
 
 def groq_chat(
@@ -117,19 +119,22 @@ def groq_chat(
     raise RuntimeError(f"Groq request failed after retries: {last_err}")
 
 
-def rag_answer(question: str, top_k: int = config.TOP_K) -> dict:
-    """Full pipeline: retrieve -> grounded generation. Used by the API and (Phase 3) the eval harness."""
+def rag_answer(question: str, top_k: int = config.TOP_K, mode: str = config.RETRIEVAL_MODE) -> dict:
+    """Full pipeline: retrieve -> grounded generation. Used by the API and the eval harness."""
     t0 = time.perf_counter()
-    chunks = retrieve(question, top_k)
+    chunks = retrieve(question, top_k, mode)
+    retr_cost = retrieval_cost_usd(mode)
 
-    # Optional guard: weak retrieval -> refuse without spending an LLM call.
+    # Optional guard: weak top score -> refuse without an LLM call. Score scale depends on mode
+    # (cosine / RRF / rerank relevance), so calibrate MIN_SCORE per mode from your eval reports.
     if not chunks or chunks[0].score < config.MIN_SCORE:
         return {
             "answer": REFUSAL_TEXT,
             "citations": [],
             "refused": True,
+            "mode": mode,
             "latency_ms": round((time.perf_counter() - t0) * 1000, 1),
-            "estimated_cost_usd": estimate_cost(0, 0, len(question)),
+            "estimated_cost_usd": estimate_cost(0, 0, len(question), retr_cost),
             "prompt_tokens": 0,
             "completion_tokens": 0,
             "contexts": chunks,
@@ -150,8 +155,9 @@ def rag_answer(question: str, top_k: int = config.TOP_K) -> dict:
         "answer": answer,
         "citations": [] if refused else extract_citations(answer, chunks),
         "refused": refused,
+        "mode": mode,
         "latency_ms": round((time.perf_counter() - t0) * 1000, 1),
-        "estimated_cost_usd": estimate_cost(prompt_tokens, completion_tokens, len(question)),
+        "estimated_cost_usd": estimate_cost(prompt_tokens, completion_tokens, len(question), retr_cost),
         "prompt_tokens": prompt_tokens,
         "completion_tokens": completion_tokens,
         "contexts": chunks,
@@ -162,16 +168,18 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("question")
     ap.add_argument("--top-k", type=int, default=config.TOP_K)
+    ap.add_argument("--mode", choices=["vector", "hybrid", "hybrid_rerank"], default=config.RETRIEVAL_MODE)
     args = ap.parse_args()
 
-    r = rag_answer(args.question, args.top_k)
+    r = rag_answer(args.question, args.top_k, args.mode)
     print("\nANSWER:\n" + r["answer"])
     print("\nCITATIONS:", json.dumps(r["citations"], indent=2))
-    print(f"\nrefused={r['refused']}  latency={r['latency_ms']} ms  "
+    print(f"\nmode={r['mode']}  refused={r['refused']}  latency={r['latency_ms']} ms  "
           f"cost=${r['estimated_cost_usd']}  tokens={r['prompt_tokens']}+{r['completion_tokens']}")
-    print("\nRETRIEVED:")
+    print("\nRETRIEVED (final score | vector | bm25):")
     for c in r["contexts"]:
-        print(f"  {c.score:.4f}  [{c.doc_name}, p.{c.page}]")
+        bm = "-" if c.bm25_score is None else f"{c.bm25_score:.2f}"
+        print(f"  {c.score:.4f} | {c.vector_score:.4f} | {bm}  [{c.doc_name}, p.{c.page}]")
 
 
 if __name__ == "__main__":

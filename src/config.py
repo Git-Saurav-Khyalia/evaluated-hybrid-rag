@@ -38,3 +38,12 @@ PRICE_EMBED_PER_M = float(os.getenv("PRICE_EMBED_PER_M", "0.15"))
 GROQ_REASONING_EFFORT = os.getenv("GROQ_REASONING_EFFORT", "low")  # "" for non-reasoning models
 JUDGE_MODEL = os.getenv("JUDGE_MODEL", GROQ_MODEL)
 JUDGE_MAX_TOKENS = int(os.getenv("JUDGE_MAX_TOKENS", "1500"))
+
+# --- Phase 4: hybrid retrieval + rerank ---
+RETRIEVAL_MODE = os.getenv("RETRIEVAL_MODE", "vector")      # vector | hybrid | hybrid_rerank
+HYBRID_CANDIDATES = int(os.getenv("HYBRID_CANDIDATES", "20"))  # per-retriever depth fed into RRF
+RERANK_CANDIDATES = int(os.getenv("RERANK_CANDIDATES", "20"))  # fused candidates sent to Cohere
+RRF_K = int(os.getenv("RRF_K", "60"))
+COHERE_API_KEY = os.getenv("COHERE_API_KEY", "")
+COHERE_RERANK_MODEL = os.getenv("COHERE_RERANK_MODEL", "rerank-v3.5")
+PRICE_RERANK_PER_SEARCH = float(os.getenv("PRICE_RERANK_PER_SEARCH", "0.002"))  # USD per rerank call

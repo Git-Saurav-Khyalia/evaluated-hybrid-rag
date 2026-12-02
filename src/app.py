@@ -3,6 +3,7 @@
 Run:  python -m uvicorn src.app:app --port 8000
 Docs: http://127.0.0.1:8000/docs
 """
+from typing import Literal
 from contextlib import asynccontextmanager
 
 import psutil
@@ -18,6 +19,10 @@ class QueryRequest(BaseModel):
     question: str = Field(..., min_length=3, max_length=1000)
     top_k: int = Field(default=config.TOP_K, ge=1, le=20)
 
+class QueryRequest(BaseModel):
+    question: str = Field(..., min_length=3, max_length=1000)
+    top_k: int = Field(default=config.TOP_K, ge=1, le=20)
+    mode: Literal["vector", "hybrid", "hybrid_rerank"] = config.RETRIEVAL_MODE
 
 class Citation(BaseModel):
     doc_name: str
@@ -32,6 +37,7 @@ class RetrievedInfo(BaseModel):
 
 
 class QueryResponse(BaseModel):
+    mode: str
     answer: str
     citations: list[Citation]
     refused: bool
@@ -62,10 +68,11 @@ def health():
 def query(req: QueryRequest):
     # Plain `def` (not async): FastAPI runs it in a threadpool, so blocking httpx calls are fine.
     try:
-        r = rag_answer(req.question, req.top_k)
+        r = rag_answer(req.question, req.top_k, req.mode)
     except RuntimeError as e:
         raise HTTPException(status_code=502, detail=str(e))
     return QueryResponse(
+        mode=r["mode"],
         answer=r["answer"],
         citations=r["citations"],
         refused=r["refused"],

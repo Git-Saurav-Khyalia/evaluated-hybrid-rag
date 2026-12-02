@@ -22,6 +22,7 @@ import numpy as np  # noqa: E402
 from src import config  # noqa: E402
 from src.db import connect, get_meta  # noqa: E402
 from src.generator import CITE_RE, format_context, groq_chat, rag_answer  # noqa: E402
+from src.retriever import retrieval_cost_usd, retrieve  # noqa: E402
 
 # Windows consoles default to cp1252; model output may contain other characters.
 for _s in (sys.stdout, sys.stderr):
@@ -129,10 +130,21 @@ def judge_answer(q: dict, answer: str, contexts) -> dict:
 
 # ----------------------------------------------------------------------------- per-question
 
-def evaluate_question(q: dict, top_k: int, judge: bool) -> dict:
+def evaluate_question(q: dict, top_k: int, judge: bool, mode: str, retrieval_only: bool = False) -> dict:
     answerable = q["category"] != "unanswerable"
-    r = rag_answer(q["question"], top_k)
-    contexts = r["contexts"]
+
+    if retrieval_only:  # measure retrieval only: no generation, no judge, no Groq quota
+        t0 = time.perf_counter()
+        contexts = retrieve(q["question"], top_k, mode)
+        r = {
+            "answer": None, "refused": None, "citations": [], "contexts": contexts,
+            "latency_ms": round((time.perf_counter() - t0) * 1000, 1),
+            "estimated_cost_usd": retrieval_cost_usd(mode),
+            "prompt_tokens": 0, "completion_tokens": 0,
+        }
+    else:
+        r = rag_answer(q["question"], top_k, mode)
+        contexts = r["contexts"]
 
     rec = {
         "id": q["id"], "category": q["category"], "question": q["question"],
@@ -149,17 +161,17 @@ def evaluate_question(q: dict, top_k: int, judge: bool) -> dict:
 
     if answerable:
         rec["context_recall"], rec["evidence_found"] = context_recall(q["evidence"], contexts)
-        if r["refused"]:
-            rec["answer_correct"] = False
-        else:
-            rec["citation_ok"], rec["citation_valid"] = citation_check(
-                r["citations"], contexts, q["evidence"]
-            )
-    else:
+        if not retrieval_only:
+            if r["refused"]:
+                rec["answer_correct"] = False
+            else:
+                rec["citation_ok"], rec["citation_valid"] = citation_check(
+                    r["citations"], contexts, q["evidence"]
+                )
+    elif not retrieval_only:
         rec["refusal_correct"] = bool(r["refused"])
 
-    # Judge every non-refused answer (including wrongly-answered unanswerable ones = hallucination check).
-    if judge and not r["refused"]:
+    if judge and not retrieval_only and not r["refused"]:
         j = judge_answer(q, r["answer"], contexts)
         rec["judge_cost_usd"] = round(j["cost"], 6)
         rec["judge_error"] = j["error"]
@@ -187,7 +199,8 @@ def b(x):
 def aggregate(records: list[dict]) -> tuple[dict, dict]:
     ans = [r for r in records if r["answerable"]]
     unans = [r for r in records if not r["answerable"]]
-    answered = [r for r in ans if not r["refused"]]
+    generated = [r for r in ans if r["refused"] is not None]
+    answered = [r for r in generated if not r["refused"]]
     lat = [r["latency_ms"] for r in records]
     cost = [r["estimated_cost_usd"] for r in records]
 
@@ -200,7 +213,7 @@ def aggregate(records: list[dict]) -> tuple[dict, dict]:
         "citation_accuracy": mean(b(r["citation_ok"]) for r in answered),
         "citation_validity": mean(b(r["citation_valid"]) for r in answered),
         "refusal_accuracy": mean(b(r["refusal_correct"]) for r in unans),
-        "false_refusal_rate": round(sum(r["refused"] for r in ans) / len(ans), 4) if ans else None,
+        "false_refusal_rate": round(sum(r["refused"] for r in generated) / len(generated), 4) if generated else None,
         "answer_correctness": mean(b(r["answer_correct"]) for r in ans),
         "latency_ms_mean": round(float(np.mean(lat)), 1) if lat else None,
         "latency_ms_p50": round(float(np.percentile(lat, 50)), 1) if lat else None,
@@ -311,7 +324,9 @@ def load_checkpoint(path: Path) -> dict[str, dict]:
 def main() -> int:
     ap = argparse.ArgumentParser(description="Evaluate the RAG pipeline on the golden dataset.")
     ap.add_argument("--dataset", type=Path, default=DATASET_PATH)
-    ap.add_argument("--label", default="baseline", help="name used in the report filename")
+    ap.add_argument("--label", default=None, help="report name (defaults to the retrieval mode)")
+    ap.add_argument("--mode", choices=["vector", "hybrid", "hybrid_rerank"], default=config.RETRIEVAL_MODE)
+    ap.add_argument("--retrieval-only", action="store_true",help="evaluate retrieval only (Context Recall); no generation or judge calls")
     ap.add_argument("--smoke", action="store_true", help="run only questions flagged smoke=true")
     ap.add_argument("--limit", type=int, default=None, help="run only the first N selected questions")
     ap.add_argument("--top-k", type=int, default=config.TOP_K)
@@ -320,6 +335,9 @@ def main() -> int:
     ap.add_argument("--resume", action="store_true", help="continue from the checkpoint of this label")
     ap.add_argument("--validate", action="store_true", help="check dataset evidence against the DB and exit")
     args = ap.parse_args()
+    args.label = args.label or args.mode
+    if args.retrieval_only:
+        args.no_judge = True
 
     questions = load_dataset(args.dataset)
     if args.validate:
@@ -330,13 +348,13 @@ def main() -> int:
         selected = selected[: args.limit]
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    tag = f"{args.label}{'_smoke' if args.smoke else ''}"
+    tag = f"{args.label}{'_smoke' if args.smoke else ''}{'_retrieval' if args.retrieval_only else ''}"
     ckpt = RESULTS_DIR / f"_checkpoint_{tag}.jsonl"
     if ckpt.exists() and not args.resume:
         ckpt.unlink()
     done = load_checkpoint(ckpt)
 
-    print(f"Running {len(selected)} questions | generator={config.GROQ_MODEL} "
+    print(f"Running {len(selected)} questions | generator={config.GROQ_MODEL} mode={args.mode}"
           f"judge={'off' if args.no_judge else config.JUDGE_MODEL} top_k={args.top_k}"
           + (f" | resuming, {len(done)} already done" if done else ""))
 
@@ -346,7 +364,7 @@ def main() -> int:
             records.append(done[q["id"]])
             continue
         try:
-            rec = evaluate_question(q, args.top_k, judge=not args.no_judge)
+            rec = evaluate_question(q, args.top_k, judge=not args.no_judge,mode=args.mode, retrieval_only=args.retrieval_only)
         except Exception as e:  # rate limits etc.: not checkpointed, so --resume retries it
             errors.append((q["id"], str(e)[:200]))
             print(f"[{i}/{len(selected)}] {q['id']} ERROR: {str(e)[:150]}")
@@ -376,7 +394,12 @@ def main() -> int:
         "timestamp": datetime.now().isoformat(timespec="seconds"),
         "smoke": args.smoke,
         "incomplete": bool(errors),
-        "retrieval_mode": "vector",
+        "retrieval_mode": args.mode,
+        "retrieval_only": args.retrieval_only,
+        "rrf_k": config.RRF_K if args.mode != "vector" else None,
+        "hybrid_candidates": config.HYBRID_CANDIDATES if args.mode != "vector" else None,
+        "rerank_model": config.COHERE_RERANK_MODEL if args.mode == "hybrid_rerank" else None,
+        "rerank_candidates": config.RERANK_CANDIDATES if args.mode == "hybrid_rerank" else None,
         "generator_model": config.GROQ_MODEL,
         "judge_model": None if args.no_judge else config.JUDGE_MODEL,
         "embed_model": get_meta(conn, "embed_model"),

@@ -15,3 +15,5 @@ evals/results/*.json
 
 evals/results/*.jsonl
 !evals/results/baseline*.json
+
+!evals/results/hybrid*.json
