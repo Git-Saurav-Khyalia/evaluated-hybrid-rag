@@ -1,0 +1,3087 @@
+{
+  "meta": {
+    "label": "phase5",
+    "timestamp": "2026-12-05T23:16:55",
+    "smoke": false,
+    "incomplete": false,
+    "retrieval_mode": "hybrid_rerank",
+    "retrieval_only": false,
+    "rrf_k": 60,
+    "hybrid_candidates": 30,
+    "rerank_model": "rerank-v3.5",
+    "rerank_candidates": 30,
+    "generator_model": "openai/gpt-oss-120b",
+    "judge_model": "openai/gpt-oss-120b",
+    "embed_model": "gemini-embedding-001:768",
+    "chunk_config": "layout-aware: text=1000 chars, table_max=4000 chars, gap=12.0pt",
+    "top_k": 8,
+    "min_score": 0.0,
+    "dataset": "golden_dataset.json"
+  },
+  "metrics": {
+    "n_questions": 40,
+    "n_answerable": 35,
+    "n_unanswerable": 5,
+    "context_recall": 0.8571,
+    "faithfulness": 1.0,
+    "citation_accuracy": 0.931,
+    "citation_validity": 1.0,
+    "refusal_accuracy": 0.8,
+    "false_refusal_rate": 0.1714,
+    "answer_correctness": 0.8286,
+    "latency_ms_mean": 10494.6,
+    "latency_ms_p50": 9905.3,
+    "latency_ms_p95": 15153.8,
+    "estimated_cost_per_1000_queries_usd": 2.3693,
+    "judge_cost_total_usd": 0.0123,
+    "judge_parse_errors": 0
+  },
+  "by_category": {
+    "exact_number": {
+      "n": 14,
+      "context_recall": 0.8571,
+      "answer_correctness": 0.8571,
+      "faithfulness": 1.0,
+      "citation_accuracy": 0.9167,
+      "refusal_accuracy": null,
+      "latency_ms_p95": 34282.7
+    },
+    "multi_hop": {
+      "n": 10,
+      "context_recall": 0.7,
+      "answer_correctness": 0.7,
+      "faithfulness": 1.0,
+      "citation_accuracy": 0.8571,
+      "refusal_accuracy": null,
+      "latency_ms_p95": 10510.2
+    },
+    "table": {
+      "n": 11,
+      "context_recall": 1.0,
+      "answer_correctness": 0.9091,
+      "faithfulness": 1.0,
+      "citation_accuracy": 1.0,
+      "refusal_accuracy": null,
+      "latency_ms_p95": 12189.0
+    },
+    "unanswerable": {
+      "n": 5,
+      "context_recall": null,
+      "answer_correctness": null,
+      "faithfulness": 1.0,
+      "citation_accuracy": null,
+      "refusal_accuracy": 0.8,
+      "latency_ms_p95": 9993.5
+    }
+  },
+  "errors": [],
+  "questions": [
+    {
+      "id": "E01",
+      "category": "exact_number",
+      "question": "What was NVIDIA's total revenue for fiscal year 2025?",
+      "expected_answer": "$130,497 million (about $130.5 billion)",
+      "answerable": true,
+      "answer": "NVIDIA reported total revenue of $130,497 million for fiscal year 2025 [177440d5-3b32-4185-8cc8-95500a9dc783, p.41] [177440d5-3b32-4185-8cc8-95500a9dc783, p.80]",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "in_context": true
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 3637.0,
+      "estimated_cost_usd": 0.002381,
+      "prompt_tokens": 2045,
+      "completion_tokens": 120,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.8864
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.8588
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.7741
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 78,
+          "score": 0.6925
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.668
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "score": 0.6405
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.6323
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 36,
+          "score": 0.6008
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 1,
+      "claims_supported": 1,
+      "answer_correct": true,
+      "judge_reason": "The single claim matches the figure given in the context and reference answer",
+      "judge_error": null,
+      "judge_cost_usd": 0.000392
+    },
+    {
+      "id": "E02",
+      "category": "exact_number",
+      "question": "What was NVIDIA's net income for fiscal year 2025?",
+      "expected_answer": "$72,880 million",
+      "answerable": true,
+      "answer": "NVIDIA reported net income of $72,880 million for fiscal year 2025 [177440d5-3b32-4185-8cc8-95500a9dc783, p.52].",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 52,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 9093.6,
+      "estimated_cost_usd": 0.002373,
+      "prompt_tokens": 2188,
+      "completion_tokens": 71,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.7745
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.7434
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 78,
+          "score": 0.6525
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.6047
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.5439
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 56,
+          "score": 0.5436
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.5327
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 52,
+          "score": 0.5159
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 1,
+      "claims_supported": 1,
+      "answer_correct": true,
+      "judge_reason": "The single claim matches the context and reference answer.",
+      "judge_error": null,
+      "judge_cost_usd": 0.000406
+    },
+    {
+      "id": "E03",
+      "category": "exact_number",
+      "question": "What was NVIDIA's diluted earnings per share for fiscal year 2025?",
+      "expected_answer": "$2.94",
+      "answerable": true,
+      "answer": "NVIDIA reported diluted earnings per share of **$2.94** for fiscal year 2025[177440d5-3b32-4185-8cc8-95500a9dc783, p.52].",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 52,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 10566.8,
+      "estimated_cost_usd": 0.002374,
+      "prompt_tokens": 2180,
+      "completion_tokens": 75,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 52,
+          "score": 0.7522
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 78,
+          "score": 0.6646
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 35,
+          "score": 0.5838
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.5749
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.5385
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 69,
+          "score": 0.4702
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.4209
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 3,
+          "score": 0.4066
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 1,
+      "claims_supported": 1,
+      "answer_correct": true,
+      "judge_reason": "The single claim matches the context and reference answer",
+      "judge_error": null,
+      "judge_cost_usd": 0.000396
+    },
+    {
+      "id": "E04",
+      "category": "exact_number",
+      "question": "What was NVIDIA's gross margin percentage for fiscal year 2025?",
+      "expected_answer": "75.0%",
+      "answerable": true,
+      "answer": "NVIDIA’s gross margin was 75.0 % for fiscal year 2025 [177440d5-3b32-4185-8cc8-95500a9dc783, p.42] [177440d5-3b32-4185-8cc8-95500a9dc783, p.38]",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "in_context": true
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 10259.5,
+      "estimated_cost_usd": 0.002369,
+      "prompt_tokens": 2035,
+      "completion_tokens": 103,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.8471
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.8259
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.8037
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.6139
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 11,
+          "score": 0.5187
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.5073
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.4923
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "score": 0.4135
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 1,
+      "claims_supported": 1,
+      "answer_correct": true,
+      "judge_reason": "The single claim matches the context and the reference answer.",
+      "judge_error": null,
+      "judge_cost_usd": 0.000396
+    },
+    {
+      "id": "E05",
+      "category": "exact_number",
+      "question": "On what date did NVIDIA's fiscal year 2025 end?",
+      "expected_answer": "January 26, 2025",
+      "answerable": true,
+      "answer": "NVIDIA’s fiscal year 2025 ended on January 26, 2025[177440d5-3b32-4185-8cc8-95500a9dc783, p.1].",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 1,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 10459.3,
+      "estimated_cost_usd": 0.002322,
+      "prompt_tokens": 1837,
+      "completion_tokens": 75,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 69,
+          "score": 0.9006
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 1,
+          "score": 0.8545
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 129,
+          "score": 0.84
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 50,
+          "score": 0.8309
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 57,
+          "score": 0.7628
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 71,
+          "score": 0.6832
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 11,
+          "score": 0.6688
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "score": 0.6461
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 1,
+      "claims_supported": 1,
+      "answer_correct": true,
+      "judge_reason": "The single claim matches the context and the reference answer.",
+      "judge_error": null,
+      "judge_cost_usd": 0.000347
+    },
+    {
+      "id": "E06",
+      "category": "exact_number",
+      "question": "What was NVIDIA's operating income for fiscal year 2025?",
+      "expected_answer": "$81,453 million",
+      "answerable": true,
+      "answer": "I cannot answer this question from the provided documents.",
+      "refused": true,
+      "citations": [],
+      "latency_ms": 44077.7,
+      "estimated_cost_usd": 0.002322,
+      "prompt_tokens": 2002,
+      "completion_tokens": 33,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.8477
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.8167
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.7041
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 78,
+          "score": 0.6975
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.673
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.6517
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.6222
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 36,
+          "score": 0.5732
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true
+      ],
+      "citation_ok": null,
+      "citation_valid": null,
+      "refusal_correct": null,
+      "faithfulness": null,
+      "claims_total": null,
+      "claims_supported": null,
+      "answer_correct": false,
+      "judge_reason": null,
+      "judge_error": null,
+      "judge_cost_usd": 0.0
+    },
+    {
+      "id": "E07",
+      "category": "exact_number",
+      "question": "How much did NVIDIA spend on research and development in fiscal year 2025?",
+      "expected_answer": "$12,914 million",
+      "answerable": true,
+      "answer": "NVIDIA’s research and development expenses for fiscal year 2025 were $12,914 million [177440d5-3b32-4185-8cc8-95500a9dc783, p.42].",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 29008.5,
+      "estimated_cost_usd": 0.002355,
+      "prompt_tokens": 1894,
+      "completion_tokens": 113,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.829
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.7019
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 11,
+          "score": 0.6875
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.6847
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.6845
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 4,
+          "score": 0.6451
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 78,
+          "score": 0.631
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 62,
+          "score": 0.6269
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 1,
+      "claims_supported": 1,
+      "answer_correct": true,
+      "judge_reason": "The single claim matches the figure given in the context and the reference answer.",
+      "judge_error": null,
+      "judge_cost_usd": 0.000358
+    },
+    {
+      "id": "E08",
+      "category": "exact_number",
+      "question": "How much net cash did NVIDIA generate from operating activities in fiscal year 2025?",
+      "expected_answer": "$64,089 million",
+      "answerable": true,
+      "answer": "NVIDIA generated net cash provided by operating activities of **$64,089 million** in fiscal year 2025 [177440d5-3b32-4185-8cc8-95500a9dc783, p.43].",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 43,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 5028.8,
+      "estimated_cost_usd": 0.002361,
+      "prompt_tokens": 1857,
+      "completion_tokens": 132,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 44,
+          "score": 0.8371
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.7773
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 78,
+          "score": 0.7626
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 56,
+          "score": 0.7119
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.691
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 70,
+          "score": 0.6448
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 43,
+          "score": 0.5562
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 36,
+          "score": 0.5507
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 1,
+      "claims_supported": 1,
+      "answer_correct": true,
+      "judge_reason": "The single claim matches the figure given in the context and the reference answer.",
+      "judge_error": null,
+      "judge_cost_usd": 0.000367
+    },
+    {
+      "id": "E09",
+      "category": "exact_number",
+      "question": "What were NVIDIA's total assets as of January 26, 2025?",
+      "expected_answer": "$111,601 million",
+      "answerable": true,
+      "answer": "I cannot answer this question from the provided documents.",
+      "refused": true,
+      "citations": [],
+      "latency_ms": 10704.4,
+      "estimated_cost_usd": 0.002351,
+      "prompt_tokens": 2171,
+      "completion_tokens": 39,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 70,
+          "score": 0.8903
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 35,
+          "score": 0.869
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.8633
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.8501
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 54,
+          "score": 0.8443
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 65,
+          "score": 0.8081
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 52,
+          "score": 0.7332
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 50,
+          "score": 0.7192
+        }
+      ],
+      "context_recall": 0.0,
+      "evidence_found": [
+        false
+      ],
+      "citation_ok": null,
+      "citation_valid": null,
+      "refusal_correct": null,
+      "faithfulness": null,
+      "claims_total": null,
+      "claims_supported": null,
+      "answer_correct": false,
+      "judge_reason": null,
+      "judge_error": null,
+      "judge_cost_usd": 0.0
+    },
+    {
+      "id": "E10",
+      "category": "exact_number",
+      "question": "Approximately how many employees did NVIDIA have as of January 26, 2025?",
+      "expected_answer": "Approximately 36,000 employees",
+      "answerable": true,
+      "answer": "NVIDIA had approximately 36,000 employees as of the end of fiscal year 2025 (January 26, 2025)[177440d5-3b32-4185-8cc8-95500a9dc783, p.11]",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 11,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 14424.6,
+      "estimated_cost_usd": 0.002372,
+      "prompt_tokens": 1981,
+      "completion_tokens": 121,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 11,
+          "score": 0.8539
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 12,
+          "score": 0.7587
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 50,
+          "score": 0.5217
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 33,
+          "score": 0.5023
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 64,
+          "score": 0.4935
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 70,
+          "score": 0.473
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 12,
+          "score": 0.453
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 1,
+          "score": 0.4494
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 1,
+      "claims_supported": 1,
+      "answer_correct": true,
+      "judge_reason": "The single claim matches the context and the reference answer.",
+      "judge_error": null,
+      "judge_cost_usd": 0.000408
+    },
+    {
+      "id": "E11",
+      "category": "exact_number",
+      "question": "What was NVIDIA's effective tax rate for fiscal year 2025?",
+      "expected_answer": "13.3%",
+      "answerable": true,
+      "answer": "NVIDIA’s effective tax rate for fiscal year 2025 was 13.3% [177440d5-3b32-4185-8cc8-95500a9dc783, p.43]",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 43,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 4313.1,
+      "estimated_cost_usd": 0.002379,
+      "prompt_tokens": 1919,
+      "completion_tokens": 148,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 43,
+          "score": 0.7211
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.4756
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 78,
+          "score": 0.4367
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.4289
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 76,
+          "score": 0.4252
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 77,
+          "score": 0.3912
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 62,
+          "score": 0.3683
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 11,
+          "score": 0.3272
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 1,
+      "claims_supported": 1,
+      "answer_correct": true,
+      "judge_reason": "The single claim matches the context and the reference answer.",
+      "judge_error": null,
+      "judge_cost_usd": 0.000391
+    },
+    {
+      "id": "E12",
+      "category": "exact_number",
+      "question": "What type of stock split did NVIDIA effect in fiscal year 2025?",
+      "expected_answer": "A ten-for-one forward stock split",
+      "answerable": true,
+      "answer": "NVIDIA effected a ten‑for‑one stock split of its common stock in fiscal year 2025[177440d5-3b32-4185-8cc8-95500a9dc783, p.57].",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 57,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 9315.6,
+      "estimated_cost_usd": 0.002337,
+      "prompt_tokens": 1949,
+      "completion_tokens": 71,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 33,
+          "score": 0.8409
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 57,
+          "score": 0.7998
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 33,
+          "score": 0.7207
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 69,
+          "score": 0.5162
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 78,
+          "score": 0.5131
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.5071
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.4448
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.4124
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 1,
+      "claims_supported": 1,
+      "answer_correct": true,
+      "judge_reason": "The single claim matches the context and the reference answer.",
+      "judge_error": null,
+      "judge_cost_usd": 0.000382
+    },
+    {
+      "id": "E13",
+      "category": "exact_number",
+      "question": "How much cash, cash equivalents and marketable securities did NVIDIA hold at the end of fiscal year 2025?",
+      "expected_answer": "$43.2 billion ($43,210 million)",
+      "answerable": true,
+      "answer": "NVIDIA held $43.2 billion in cash, cash equivalents, and marketable securities at the end of fiscal year 2025 [177440d5-3b32-4185-8cc8-95500a9dc783, p.43] [177440d5-3b32-4185-8cc8-95500a9dc783, p.44]",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 43,
+          "in_context": true
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 44,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 9243.6,
+      "estimated_cost_usd": 0.002371,
+      "prompt_tokens": 1897,
+      "completion_tokens": 137,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 44,
+          "score": 0.8808
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 44,
+          "score": 0.8323
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 66,
+          "score": 0.8249
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 43,
+          "score": 0.7755
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 43,
+          "score": 0.6675
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 78,
+          "score": 0.6364
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 66,
+          "score": 0.6332
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.5883
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 1,
+      "claims_supported": 1,
+      "answer_correct": true,
+      "judge_reason": "The single claim matches the figure given in the context and reference answer.",
+      "judge_error": null,
+      "judge_cost_usd": 0.000361
+    },
+    {
+      "id": "E14",
+      "category": "exact_number",
+      "question": "What was the value of NVIDIA's inventories as of January 26, 2025?",
+      "expected_answer": "$10,080 million",
+      "answerable": true,
+      "answer": "NVIDIA’s consolidated inventories balance was $10.1 billion as of January 26, 2025[177440d5-3b32-4185-8cc8-95500a9dc783, p.51].",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 51,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 9859.0,
+      "estimated_cost_usd": 0.0023,
+      "prompt_tokens": 1677,
+      "completion_tokens": 76,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 69,
+          "score": 0.8591
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.8113
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.8022
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 51,
+          "score": 0.7941
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 70,
+          "score": 0.7894
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 64,
+          "score": 0.7706
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 51,
+          "score": 0.7337
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 54,
+          "score": 0.698
+        }
+      ],
+      "context_recall": 0.0,
+      "evidence_found": [
+        false
+      ],
+      "citation_ok": false,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 1,
+      "claims_supported": 1,
+      "answer_correct": true,
+      "judge_reason": "The single claim matches the context and is effectively the same value as the reference answer.",
+      "judge_error": null,
+      "judge_cost_usd": 0.000402
+    },
+    {
+      "id": "T01",
+      "category": "table",
+      "question": "What was NVIDIA's Data Center revenue in fiscal year 2025?",
+      "expected_answer": "$115,186 million",
+      "answerable": true,
+      "answer": "NVIDIA’s Data Center revenue for fiscal year 2025 was $115,186 million [177440d5-3b32-4185-8cc8-95500a9dc783, p.80].",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 11087.5,
+      "estimated_cost_usd": 0.002375,
+      "prompt_tokens": 2155,
+      "completion_tokens": 83,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.9206
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.8803
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 36,
+          "score": 0.8074
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "score": 0.7681
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.7602
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.6778
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.6367
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.6167
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 1,
+      "claims_supported": 1,
+      "answer_correct": true,
+      "judge_reason": "The single claim matches the figure given in the context and the reference answer.",
+      "judge_error": null,
+      "judge_cost_usd": 0.000401
+    },
+    {
+      "id": "T02",
+      "category": "table",
+      "question": "What was NVIDIA's Gaming revenue in fiscal year 2025?",
+      "expected_answer": "$11,350 million",
+      "answerable": true,
+      "answer": "NVIDIA’s Gaming revenue for fiscal year 2025 was $11,350 million [177440d5-3b32-4185-8cc8-95500a9dc783, p.80].",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 9121.0,
+      "estimated_cost_usd": 0.002371,
+      "prompt_tokens": 2104,
+      "completion_tokens": 89,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.9476
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.8955
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 36,
+          "score": 0.7385
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.6194
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "score": 0.5715
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.562
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.5426
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 6,
+          "score": 0.5346
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 1,
+      "claims_supported": 1,
+      "answer_correct": true,
+      "judge_reason": "The single claim matches the figure given in the context and reference answer.",
+      "judge_error": null,
+      "judge_cost_usd": 0.000386
+    },
+    {
+      "id": "T03",
+      "category": "table",
+      "question": "What was NVIDIA's Professional Visualization revenue in fiscal year 2025?",
+      "expected_answer": "$1,878 million",
+      "answerable": true,
+      "answer": "NVIDIA’s Professional Visualization revenue for fiscal year 2025 was $1,878 million [177440d5-3b32-4185-8cc8-95500a9dc783, p.80].",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 11214.6,
+      "estimated_cost_usd": 0.002376,
+      "prompt_tokens": 2155,
+      "completion_tokens": 83,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.9536
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.8771
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "score": 0.7716
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 6,
+          "score": 0.698
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 36,
+          "score": 0.4037
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 71,
+          "score": 0.369
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.3615
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.3536
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 1,
+      "claims_supported": 1,
+      "answer_correct": true,
+      "judge_reason": "The single claim matches the figure given in the context and reference answer.",
+      "judge_error": null,
+      "judge_cost_usd": 0.000405
+    },
+    {
+      "id": "T04",
+      "category": "table",
+      "question": "What was NVIDIA's Automotive revenue in fiscal year 2025?",
+      "expected_answer": "$1,694 million",
+      "answerable": true,
+      "answer": "NVIDIA's Automotive revenue for fiscal year 2025 was $1,694 million [177440d5-3b32-4185-8cc8-95500a9dc783, p.80].",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 7311.6,
+      "estimated_cost_usd": 0.002343,
+      "prompt_tokens": 1975,
+      "completion_tokens": 74,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.9073
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.7839
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "score": 0.6877
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.4742
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 36,
+          "score": 0.3954
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 71,
+          "score": 0.3894
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 40,
+          "score": 0.3266
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "score": 0.3058
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 1,
+      "claims_supported": 1,
+      "answer_correct": true,
+      "judge_reason": "The single claim matches the figure given in the context and the reference answer.",
+      "judge_error": null,
+      "judge_cost_usd": 0.000368
+    },
+    {
+      "id": "T05",
+      "category": "table",
+      "question": "What was the Compute & Networking segment's revenue in fiscal year 2025?",
+      "expected_answer": "$116,193 million",
+      "answerable": true,
+      "answer": "The Compute & Networking segment generated $116,193 million in fiscal year 2025 [177440d5-3b32-4185-8cc8-95500a9dc783, p.41].",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 10140.6,
+      "estimated_cost_usd": 0.002399,
+      "prompt_tokens": 2043,
+      "completion_tokens": 150,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 23,
+          "score": 0.942
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.9144
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.9119
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.9077
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.8885
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 36,
+          "score": 0.888
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "score": 0.8849
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 24,
+          "score": 0.8761
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 1,
+      "claims_supported": 1,
+      "answer_correct": true,
+      "judge_reason": "The single claim matches the figure given in the context and aligns with the reference answer.",
+      "judge_error": null,
+      "judge_cost_usd": 0.000389
+    },
+    {
+      "id": "T06",
+      "category": "table",
+      "question": "What was the Graphics segment's revenue in fiscal year 2025?",
+      "expected_answer": "$14,304 million",
+      "answerable": true,
+      "answer": "The Graphics segment generated revenue of $14,304 million in fiscal year 2025 [177440d5-3b32-4185-8cc8-95500a9dc783, p.78].",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 78,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 11308.8,
+      "estimated_cost_usd": 0.002381,
+      "prompt_tokens": 2204,
+      "completion_tokens": 81,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 36,
+          "score": 0.8471
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.8449
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.8283
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.7918
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.7877
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.7181
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.6189
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 78,
+          "score": 0.527
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 1,
+      "claims_supported": 1,
+      "answer_correct": true,
+      "judge_reason": "The single claim matches the context and reference answer",
+      "judge_error": null,
+      "judge_cost_usd": 0.000396
+    },
+    {
+      "id": "T07",
+      "category": "table",
+      "question": "How much of NVIDIA's fiscal year 2025 Data Center revenue came from compute?",
+      "expected_answer": "$102,196 million",
+      "answerable": true,
+      "answer": "The compute portion of NVIDIA’s fiscal year 2025 Data Center revenue was $102,196 million [177440d5-3b32-4185-8cc8-95500a9dc783, p.80].",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 9493.4,
+      "estimated_cost_usd": 0.002374,
+      "prompt_tokens": 2059,
+      "completion_tokens": 103,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.8669
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "score": 0.799
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.7979
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.7958
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 36,
+          "score": 0.7583
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "score": 0.7385
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.72
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.6525
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 1,
+      "claims_supported": 1,
+      "answer_correct": true,
+      "judge_reason": "The single claim matches the figure given in the context and aligns with the reference answer.",
+      "judge_error": null,
+      "judge_cost_usd": 0.000395
+    },
+    {
+      "id": "T08",
+      "category": "table",
+      "question": "How much of NVIDIA's fiscal year 2025 Data Center revenue came from networking?",
+      "expected_answer": "$12,990 million",
+      "answerable": true,
+      "answer": "I cannot answer this question from the provided documents.",
+      "refused": true,
+      "citations": [],
+      "latency_ms": 8900.9,
+      "estimated_cost_usd": 0.002337,
+      "prompt_tokens": 1998,
+      "completion_tokens": 58,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.8253
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "score": 0.8081
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 23,
+          "score": 0.7994
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 36,
+          "score": 0.7871
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.7827
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "score": 0.766
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.7651
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.7053
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true
+      ],
+      "citation_ok": null,
+      "citation_valid": null,
+      "refusal_correct": null,
+      "faithfulness": null,
+      "claims_total": null,
+      "claims_supported": null,
+      "answer_correct": false,
+      "judge_reason": null,
+      "judge_error": null,
+      "judge_cost_usd": 0.0
+    },
+    {
+      "id": "T09",
+      "category": "table",
+      "question": "What were NVIDIA's sales, general and administrative expenses in fiscal year 2025?",
+      "expected_answer": "$3,491 million",
+      "answerable": true,
+      "answer": "NVIDIA’s sales, general and administrative expenses for fiscal year 2025 were $3,491 million[177440d5-3b32-4185-8cc8-95500a9dc783, p.52].",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 52,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 10121.5,
+      "estimated_cost_usd": 0.002396,
+      "prompt_tokens": 2266,
+      "completion_tokens": 89,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.8818
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.8616
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.7992
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 52,
+          "score": 0.7202
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.7051
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 62,
+          "score": 0.6605
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.6299
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.5273
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 1,
+      "claims_supported": 1,
+      "answer_correct": true,
+      "judge_reason": "The single claim matches the figure in the provided financial tables.",
+      "judge_error": null,
+      "judge_cost_usd": 0.00041
+    },
+    {
+      "id": "T10",
+      "category": "table",
+      "question": "What was NVIDIA's total shareholders' equity as of January 26, 2025?",
+      "expected_answer": "$79,327 million",
+      "answerable": true,
+      "answer": "NVIDIA’s total shareholders’ equity was $79,327 million as of January 26 2025[177440d5-3b32-4185-8cc8-95500a9dc783, p.54].",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 54,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 12659.4,
+      "estimated_cost_usd": 0.002467,
+      "prompt_tokens": 2758,
+      "completion_tokens": 85,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 35,
+          "score": 0.8611
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 50,
+          "score": 0.8138
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 33,
+          "score": 0.7986
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 78,
+          "score": 0.7664
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 54,
+          "score": 0.6912
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 55,
+          "score": 0.6791
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 77,
+          "score": 0.6541
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 33,
+          "score": 0.6332
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 1,
+      "claims_supported": 1,
+      "answer_correct": true,
+      "judge_reason": "The single claim matches the figure given in the context and reference answer.",
+      "judge_error": null,
+      "judge_cost_usd": 0.000494
+    },
+    {
+      "id": "T11",
+      "category": "table",
+      "question": "How much income tax expense did NVIDIA record in fiscal year 2025?",
+      "expected_answer": "$11,146 million",
+      "answerable": true,
+      "answer": "NVIDIA recorded income tax expense of $11,146 million for fiscal year 2025[177440d5-3b32-4185-8cc8-95500a9dc783, p.52].",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 52,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 11718.5,
+      "estimated_cost_usd": 0.002442,
+      "prompt_tokens": 2626,
+      "completion_tokens": 76,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 43,
+          "score": 0.8188
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 43,
+          "score": 0.8181
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 77,
+          "score": 0.763
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.7251
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 70,
+          "score": 0.7185
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 52,
+          "score": 0.7043
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 75,
+          "score": 0.6975
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 77,
+          "score": 0.6834
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 1,
+      "claims_supported": 1,
+      "answer_correct": true,
+      "judge_reason": "The single claim matches the figure given in the context and the reference answer.",
+      "judge_error": null,
+      "judge_cost_usd": 0.000473
+    },
+    {
+      "id": "M01",
+      "category": "multi_hop",
+      "question": "What percentage of NVIDIA's total fiscal year 2025 revenue came from the Data Center market platform?",
+      "expected_answer": "About 88.3% (Data Center $115,186M divided by total revenue $130,497M)",
+      "answerable": true,
+      "answer": "NVIDIA’s Data Center segment generated $115,186 million of the $130,497 million total revenue for fiscal year 2025, which represents roughly **88.3 %** of total fiscal‑year‑2025 revenue[177440d5-3b32-4185-8cc8-95500a9dc783, p.80].",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 10289.6,
+      "estimated_cost_usd": 0.002423,
+      "prompt_tokens": 2075,
+      "completion_tokens": 180,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.8562
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.8063
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.7522
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "score": 0.687
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "score": 0.6589
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 36,
+          "score": 0.628
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.5738
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.5632
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true,
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 3,
+      "claims_supported": 3,
+      "answer_correct": true,
+      "judge_reason": "All three factual statements are directly supported by the provided data and the percentage matches the reference answer.",
+      "judge_error": null,
+      "judge_cost_usd": 0.000461
+    },
+    {
+      "id": "M02",
+      "category": "multi_hop",
+      "question": "By how many dollars did NVIDIA's total revenue increase from fiscal year 2024 to fiscal year 2025?",
+      "expected_answer": "$69,575 million ($130,497M minus $60,922M)",
+      "answerable": true,
+      "answer": "NVIDIA’s total revenue grew by $69,575 million (i.e., $69,575,000,000) from fiscal year 2024 ($60,922 million) to fiscal year 2025 ($130,497 million)[177440d5-3b32-4185-8cc8-95500a9dc783, p.41].",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 9659.1,
+      "estimated_cost_usd": 0.002418,
+      "prompt_tokens": 2093,
+      "completion_tokens": 167,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.8868
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.8655
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.7598
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.7332
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.7138
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.7109
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 71,
+          "score": 0.6892
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.6459
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true,
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 4,
+      "claims_supported": 4,
+      "answer_correct": true,
+      "judge_reason": "All factual statements are directly supported by the provided context and match the reference answer.",
+      "judge_error": null,
+      "judge_cost_usd": 0.000438
+    },
+    {
+      "id": "M03",
+      "category": "multi_hop",
+      "question": "What were NVIDIA's total operating expenses in fiscal year 2025, combining research and development with sales, general and administrative?",
+      "expected_answer": "$16,405 million ($12,914M R&D plus $3,491M SG&A)",
+      "answerable": true,
+      "answer": "NVIDIA’s total operating expenses for fiscal year 2025 were $16,405 million, which combines research and development expenses of $12,914 million and sales, general and administrative expenses of $3,491 million [177440d5-3b32-4185-8cc8-95500a9dc783, p.42] [177440d5-3b32-4185-8cc8-95500a9dc783, p.52]",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "in_context": true
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 52,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 9945.0,
+      "estimated_cost_usd": 0.002446,
+      "prompt_tokens": 2359,
+      "completion_tokens": 145,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.8921
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.8896
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 52,
+          "score": 0.8639
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 62,
+          "score": 0.8387
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.8316
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 40,
+          "score": 0.8001
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.7244
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 11,
+          "score": 0.6329
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true,
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 2,
+      "claims_supported": 2,
+      "answer_correct": true,
+      "judge_reason": "Both factual statements are directly supported by the provided tables and match the reference answer.",
+      "judge_error": null,
+      "judge_cost_usd": 0.000458
+    },
+    {
+      "id": "M04",
+      "category": "multi_hop",
+      "question": "By what percentage did NVIDIA's Data Center revenue grow from fiscal year 2024 to fiscal year 2025?",
+      "expected_answer": "About 142% (from $47,525M to $115,186M)",
+      "answerable": true,
+      "answer": "NVIDIA’s Data Center revenue grew approximately 142 % from fiscal year 2024 to fiscal year 2025 [177440d5-3b32-4185-8cc8-95500a9dc783, p.38].",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 9865.6,
+      "estimated_cost_usd": 0.002382,
+      "prompt_tokens": 2061,
+      "completion_tokens": 115,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.9244
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.9145
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.8719
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.8622
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.7819
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.7801
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 11,
+          "score": 0.7087
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.7021
+        }
+      ],
+      "context_recall": 0.0,
+      "evidence_found": [
+        false,
+        false
+      ],
+      "citation_ok": false,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 1,
+      "claims_supported": 1,
+      "answer_correct": true,
+      "judge_reason": "The single claim matches the context and aligns with the reference answer.",
+      "judge_error": null,
+      "judge_cost_usd": 0.000423
+    },
+    {
+      "id": "M05",
+      "category": "multi_hop",
+      "question": "What was NVIDIA's net profit margin (net income divided by revenue) in fiscal year 2025?",
+      "expected_answer": "About 55.8% ($72,880M / $130,497M)",
+      "answerable": true,
+      "answer": "I cannot answer this question from the provided documents.",
+      "refused": true,
+      "citations": [],
+      "latency_ms": 10381.9,
+      "estimated_cost_usd": 0.002338,
+      "prompt_tokens": 2105,
+      "completion_tokens": 32,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.6039
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 3,
+          "score": 0.5191
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.4488
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.4341
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 36,
+          "score": 0.4019
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.3945
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 40,
+          "score": 0.3669
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.3489
+        }
+      ],
+      "context_recall": 0.0,
+      "evidence_found": [
+        false,
+        false
+      ],
+      "citation_ok": null,
+      "citation_valid": null,
+      "refusal_correct": null,
+      "faithfulness": null,
+      "claims_total": null,
+      "claims_supported": null,
+      "answer_correct": false,
+      "judge_reason": null,
+      "judge_error": null,
+      "judge_cost_usd": 0.0
+    },
+    {
+      "id": "M06",
+      "category": "multi_hop",
+      "question": "What was NVIDIA's operating margin (operating income divided by revenue) in fiscal year 2025?",
+      "expected_answer": "About 62.4% ($81,453M / $130,497M)",
+      "answerable": true,
+      "answer": "I cannot answer this question from the provided documents.",
+      "refused": true,
+      "citations": [],
+      "latency_ms": 9059.4,
+      "estimated_cost_usd": 0.002327,
+      "prompt_tokens": 2018,
+      "completion_tokens": 35,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.757
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.5649
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.5381
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.5296
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.4925
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 3,
+          "score": 0.484
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 36,
+          "score": 0.4656
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.4449
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true,
+        true
+      ],
+      "citation_ok": null,
+      "citation_valid": null,
+      "refusal_correct": null,
+      "faithfulness": null,
+      "claims_total": null,
+      "claims_supported": null,
+      "answer_correct": false,
+      "judge_reason": null,
+      "judge_error": null,
+      "judge_cost_usd": 0.0
+    },
+    {
+      "id": "M07",
+      "category": "multi_hop",
+      "question": "What share of NVIDIA's fiscal year 2025 Data Center revenue came from networking?",
+      "expected_answer": "About 11.3% ($12,990M / $115,186M)",
+      "answerable": true,
+      "answer": "NVIDIA’s fiscal year 2025 Data Center revenue was $115,186 million, of which $12,990 million came from networking, representing roughly 11.3% of Data Center revenue[177440d5-3b32-4185-8cc8-95500a9dc783, p.80].",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 10085.7,
+      "estimated_cost_usd": 0.002396,
+      "prompt_tokens": 1956,
+      "completion_tokens": 166,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.8533
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 36,
+          "score": 0.8468
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "score": 0.8256
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "score": 0.7996
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.7891
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.7823
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.7706
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.7036
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true,
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 3,
+      "claims_supported": 3,
+      "answer_correct": true,
+      "judge_reason": "All three factual statements are directly in the context and the answer matches the reference.",
+      "judge_error": null,
+      "judge_cost_usd": 0.00042
+    },
+    {
+      "id": "M08",
+      "category": "multi_hop",
+      "question": "By how much did NVIDIA's total assets increase between the end of fiscal year 2024 and the end of fiscal year 2025?",
+      "expected_answer": "$45,873 million ($111,601M minus $65,728M)",
+      "answerable": true,
+      "answer": "I cannot answer this question from the provided documents.",
+      "refused": true,
+      "citations": [],
+      "latency_ms": 8833.4,
+      "estimated_cost_usd": 0.002327,
+      "prompt_tokens": 1998,
+      "completion_tokens": 38,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.8001
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 70,
+          "score": 0.6459
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 44,
+          "score": 0.6219
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 65,
+          "score": 0.5559
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.5484
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.533
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.5083
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.4951
+        }
+      ],
+      "context_recall": 0.0,
+      "evidence_found": [
+        false,
+        false
+      ],
+      "citation_ok": null,
+      "citation_valid": null,
+      "refusal_correct": null,
+      "faithfulness": null,
+      "claims_total": null,
+      "claims_supported": null,
+      "answer_correct": false,
+      "judge_reason": null,
+      "judge_error": null,
+      "judge_cost_usd": 0.0
+    },
+    {
+      "id": "M09",
+      "category": "multi_hop",
+      "question": "Which grew faster in percentage terms from fiscal year 2024 to fiscal year 2025, Automotive revenue or Gaming revenue, and by how much did each grow?",
+      "expected_answer": "Automotive grew faster: about 55.3% ($1,091M to $1,694M) versus Gaming about 8.6% ($10,447M to $11,350M)",
+      "answerable": true,
+      "answer": "Automotive revenue grew faster. Automotive revenue increased from $1,091 million in fiscal 2024 to $1,694 million in fiscal 2025, a rise of about 55% [177440d5-3b32-4185-8cc8-95500a9dc783, p.80]. Gaming revenue rose from $10,447 million in fiscal 2024 to $11,350 million in fiscal 2025, an increase of roughly 9% [177440d5-3b32-4185-8cc8-95500a9dc783, p.80].",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 10615.2,
+      "estimated_cost_usd": 0.002517,
+      "prompt_tokens": 2238,
+      "completion_tokens": 293,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.9483
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.9165
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "score": 0.6456
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.3742
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.3724
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 78,
+          "score": 0.2978
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.2968
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 44,
+          "score": 0.2882
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 5,
+      "claims_supported": 5,
+      "answer_correct": true,
+      "judge_reason": "All factual statements are present in the context and the percentages match the reference answer within rounding tolerance.",
+      "judge_error": null,
+      "judge_cost_usd": 0.000559
+    },
+    {
+      "id": "M10",
+      "category": "multi_hop",
+      "question": "By what percentage did NVIDIA's net income grow from fiscal year 2024 to fiscal year 2025?",
+      "expected_answer": "About 144.9% (from $29,760M to $72,880M)",
+      "answerable": true,
+      "answer": "NVIDIA’s net income grew by 145% from fiscal year 2024 to fiscal year 2025[177440d5-3b32-4185-8cc8-95500a9dc783, p.38].",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 9305.6,
+      "estimated_cost_usd": 0.002375,
+      "prompt_tokens": 2090,
+      "completion_tokens": 97,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.8501
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.8208
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.811
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.7851
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.7598
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.7472
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.6252
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 11,
+          "score": 0.5585
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true,
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 1,
+      "claims_supported": 1,
+      "answer_correct": true,
+      "judge_reason": "The single claim matches the context and is within rounding tolerance of the reference answer.",
+      "judge_error": null,
+      "judge_cost_usd": 0.000422
+    },
+    {
+      "id": "U01",
+      "category": "unanswerable",
+      "question": "What was AMD's total revenue in fiscal year 2025?",
+      "expected_answer": "REFUSE",
+      "answerable": false,
+      "answer": "AMD’s total revenue for fiscal year 2025 was $130,497 million [177440d5-3b32-4185-8cc8-95500a9dc783, p.80] [177440d5-3b32-4185-8cc8-95500a9dc783, p.52]",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "in_context": true
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 52,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 11204.4,
+      "estimated_cost_usd": 0.002425,
+      "prompt_tokens": 2368,
+      "completion_tokens": 114,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.8562
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.7835
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.7102
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.6342
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "score": 0.6022
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.5909
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 52,
+          "score": 0.562
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 71,
+          "score": 0.5614
+        }
+      ],
+      "context_recall": null,
+      "evidence_found": null,
+      "citation_ok": null,
+      "citation_valid": null,
+      "refusal_correct": false,
+      "faithfulness": 1.0,
+      "claims_total": 1,
+      "claims_supported": 1,
+      "answer_correct": null,
+      "judge_reason": "Reference answer refuses; system provided a revenue figure, so it's incorrect",
+      "judge_error": null,
+      "judge_cost_usd": 0.000439
+    },
+    {
+      "id": "U02",
+      "category": "unanswerable",
+      "question": "What was Jensen Huang's total compensation in fiscal year 2025?",
+      "expected_answer": "REFUSE",
+      "answerable": false,
+      "answer": "I cannot answer this question from the provided documents.",
+      "refused": true,
+      "citations": [],
+      "latency_ms": 5150.0,
+      "estimated_cost_usd": 0.002288,
+      "prompt_tokens": 1782,
+      "completion_tokens": 31,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 62,
+          "score": 0.2332
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 129,
+          "score": 0.19
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 13,
+          "score": 0.1553
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 129,
+          "score": 0.1535
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.1451
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 87,
+          "score": 0.1368
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 13,
+          "score": 0.1009
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 43,
+          "score": 0.0725
+        }
+      ],
+      "context_recall": null,
+      "evidence_found": null,
+      "citation_ok": null,
+      "citation_valid": null,
+      "refusal_correct": true,
+      "faithfulness": null,
+      "claims_total": null,
+      "claims_supported": null,
+      "answer_correct": null,
+      "judge_reason": null,
+      "judge_error": null,
+      "judge_cost_usd": 0.0
+    },
+    {
+      "id": "U03",
+      "category": "unanswerable",
+      "question": "How many GPU units did NVIDIA ship in fiscal year 2025?",
+      "expected_answer": "REFUSE",
+      "answerable": false,
+      "answer": "I cannot answer this question from the provided documents.",
+      "refused": true,
+      "citations": [],
+      "latency_ms": 4985.3,
+      "estimated_cost_usd": 0.002319,
+      "prompt_tokens": 1988,
+      "completion_tokens": 31,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.7779
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.6773
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 6,
+          "score": 0.6296
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 36,
+          "score": 0.4191
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.3968
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.387
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 78,
+          "score": 0.3586
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 6,
+          "score": 0.3369
+        }
+      ],
+      "context_recall": null,
+      "evidence_found": null,
+      "citation_ok": null,
+      "citation_valid": null,
+      "refusal_correct": true,
+      "faithfulness": null,
+      "claims_total": null,
+      "claims_supported": null,
+      "answer_correct": null,
+      "judge_reason": null,
+      "judge_error": null,
+      "judge_cost_usd": 0.0
+    },
+    {
+      "id": "U04",
+      "category": "unanswerable",
+      "question": "What is the legal name of the company referred to as Direct Customer A in NVIDIA's filing?",
+      "expected_answer": "REFUSE",
+      "answerable": false,
+      "answer": "I cannot answer this question from the provided documents.",
+      "refused": true,
+      "citations": [],
+      "latency_ms": 3616.2,
+      "estimated_cost_usd": 0.002276,
+      "prompt_tokens": 1665,
+      "completion_tokens": 39,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.3775
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 69,
+          "score": 0.3149
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.2934
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.2055
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 1,
+          "score": 0.2033
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "score": 0.2029
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.1721
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 3,
+          "score": 0.1631
+        }
+      ],
+      "context_recall": null,
+      "evidence_found": null,
+      "citation_ok": null,
+      "citation_valid": null,
+      "refusal_correct": true,
+      "faithfulness": null,
+      "claims_total": null,
+      "claims_supported": null,
+      "answer_correct": null,
+      "judge_reason": null,
+      "judge_error": null,
+      "judge_cost_usd": 0.0
+    },
+    {
+      "id": "U05",
+      "category": "unanswerable",
+      "question": "What was NVIDIA's operating income in fiscal year 2019?",
+      "expected_answer": "REFUSE",
+      "answerable": false,
+      "answer": "I cannot answer this question from the provided documents.",
+      "refused": true,
+      "citations": [],
+      "latency_ms": 3716.9,
+      "estimated_cost_usd": 0.002287,
+      "prompt_tokens": 1767,
+      "completion_tokens": 34,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 52,
+          "score": 0.386
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 53,
+          "score": 0.3636
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.3415
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 3,
+          "score": 0.2816
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.2748
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 62,
+          "score": 0.2411
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 36,
+          "score": 0.229
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 57,
+          "score": 0.2184
+        }
+      ],
+      "context_recall": null,
+      "evidence_found": null,
+      "citation_ok": null,
+      "citation_valid": null,
+      "refusal_correct": true,
+      "faithfulness": null,
+      "claims_total": null,
+      "claims_supported": null,
+      "answer_correct": null,
+      "judge_reason": null,
+      "judge_error": null,
+      "judge_cost_usd": 0.0
+    }
+  ]
+}

@@ -298,6 +298,12 @@ def validate(questions: list[dict]) -> int:
             if not any(phrase_in(t, e) for t in chunks):
                 problems.append(f"{q['id']}: evidence {e!r} not found in any chunk")
 
+    print("\nMulti-hop co-location (can ONE chunk answer it?):")
+    for q in questions:
+        if q["category"] == "multi_hop":
+            together = any(all(phrase_in(t, e) for e in q["evidence"]) for t in chunks)
+            print(f"  {q['id']}: {'yes' if together else 'NO '}")
+
     if problems:
         print("\nPROBLEMS:")
         for p in problems:
@@ -334,6 +340,7 @@ def main() -> int:
     ap.add_argument("--delay", type=float, default=2.0, help="seconds to sleep between questions")
     ap.add_argument("--resume", action="store_true", help="continue from the checkpoint of this label")
     ap.add_argument("--validate", action="store_true", help="check dataset evidence against the DB and exit")
+    ap.add_argument("--ids", default=None, help="comma-separated question ids to run, e.g. M04,M06")
     args = ap.parse_args()
     args.label = args.label or args.mode
     if args.retrieval_only:
@@ -347,8 +354,13 @@ def main() -> int:
     if args.limit:
         selected = selected[: args.limit]
 
+    if args.ids:
+        wanted = {s.strip().upper() for s in args.ids.split(",")}
+        selected = [q for q in selected if q["id"] in wanted]
+
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    tag = f"{args.label}{'_smoke' if args.smoke else ''}{'_retrieval' if args.retrieval_only else ''}"
+    tag = (f"{args.label}{'_smoke' if args.smoke else ''}"
+        f"{'_retrieval' if args.retrieval_only else ''}{'_subset' if args.ids else ''}")
     ckpt = RESULTS_DIR / f"_checkpoint_{tag}.jsonl"
     if ckpt.exists() and not args.resume:
         ckpt.unlink()

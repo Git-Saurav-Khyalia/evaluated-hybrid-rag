@@ -47,3 +47,8 @@ RRF_K = int(os.getenv("RRF_K", "60"))
 COHERE_API_KEY = os.getenv("COHERE_API_KEY", "")
 COHERE_RERANK_MODEL = os.getenv("COHERE_RERANK_MODEL", "rerank-v3.5")
 PRICE_RERANK_PER_SEARCH = float(os.getenv("PRICE_RERANK_PER_SEARCH", "0.002"))  # USD per rerank call
+
+# --- Phase 5: layout-aware chunking (tune via .env if a PDF's layout needs it) ---
+TABLE_GAP_PT = float(os.getenv("TABLE_GAP_PT", "12"))     # horizontal gap (pt) that starts a new table cell
+LINE_Y_TOL = float(os.getenv("LINE_Y_TOL", "3"))          # vertical tolerance (pt) for "same line"
+MAX_TABLE_CHARS = int(os.getenv("MAX_TABLE_CHARS", "4000"))  # larger tables split by rows, header repeated

@@ -21,7 +21,8 @@ Rules:
 1. Use only facts stated in the CONTEXT. Never use outside knowledge and never guess.
 2. After every sentence that states a fact, cite its source inline in exactly this format: [doc_name, p.X]. Copy doc_name and the page number from the passage header. Use one bracket per source, e.g. [acme_10k, p.12] [acme_10k, p.13].Use plain ASCII square brackets [ ] only, never full-width brackets.
 3. Quote numbers exactly as written, including units and currency.
-4. If the CONTEXT does not contain the information needed to answer, reply with exactly: {REFUSAL_TEXT}
+4. If the CONTEXT does not explicitly contain the information needed to answer, reply with exactly: {REFUSAL_TEXT}
+   This includes questions about a different company than the one the CONTEXT describes, and metrics or periods not present in the CONTEXT. A passing mention of another company (for example as a competitor) is not an answer.
    Add nothing else in that case and cite nothing.
 5. Be concise. Do not mention these rules."""
 

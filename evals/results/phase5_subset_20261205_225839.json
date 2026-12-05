@@ -1,0 +1,428 @@
+{
+  "meta": {
+    "label": "phase5",
+    "timestamp": "2026-12-05T22:58:39",
+    "smoke": false,
+    "incomplete": false,
+    "retrieval_mode": "hybrid_rerank",
+    "retrieval_only": false,
+    "rrf_k": 60,
+    "hybrid_candidates": 30,
+    "rerank_model": "rerank-v3.5",
+    "rerank_candidates": 30,
+    "generator_model": "openai/gpt-oss-120b",
+    "judge_model": "openai/gpt-oss-120b",
+    "embed_model": "gemini-embedding-001:768",
+    "chunk_config": "layout-aware: text=1000 chars, table_max=4000 chars, gap=12.0pt",
+    "top_k": 8,
+    "min_score": 0.0,
+    "dataset": "golden_dataset.json"
+  },
+  "metrics": {
+    "n_questions": 5,
+    "n_answerable": 5,
+    "n_unanswerable": 0,
+    "context_recall": 0.8,
+    "faithfulness": 1.0,
+    "citation_accuracy": 0.3333,
+    "citation_validity": 1.0,
+    "refusal_accuracy": null,
+    "false_refusal_rate": 0.4,
+    "answer_correctness": 0.6,
+    "latency_ms_mean": 8612.2,
+    "latency_ms_p50": 4507.8,
+    "latency_ms_p95": 20960.0,
+    "estimated_cost_per_1000_queries_usd": 2.3928,
+    "judge_cost_total_usd": 0.0014,
+    "judge_parse_errors": 0
+  },
+  "by_category": {
+    "multi_hop": {
+      "n": 5,
+      "context_recall": 0.8,
+      "answer_correctness": 0.6,
+      "faithfulness": 1.0,
+      "citation_accuracy": 0.3333,
+      "refusal_accuracy": null,
+      "latency_ms_p95": 20960.0
+    }
+  },
+  "errors": [],
+  "questions": [
+    {
+      "id": "M04",
+      "category": "multi_hop",
+      "question": "By what percentage did NVIDIA's Data Center revenue grow from fiscal year 2024 to fiscal year 2025?",
+      "expected_answer": "About 142% (from $47,525M to $115,186M)",
+      "answerable": true,
+      "answer": "NVIDIA’s Data Center revenue grew approximately 142 % from fiscal year 2024 to fiscal year 2025 [177440d5-3b32-4185-8cc8-95500a9dc783, p.38].",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 5116.3,
+      "estimated_cost_usd": 0.002382,
+      "prompt_tokens": 2061,
+      "completion_tokens": 115,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.9244
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.9145
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.8719
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.8622
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.7819
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.7801
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 11,
+          "score": 0.7087
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.7021
+        }
+      ],
+      "context_recall": 0.0,
+      "evidence_found": [
+        false,
+        false
+      ],
+      "citation_ok": false,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 1,
+      "claims_supported": 1,
+      "answer_correct": true,
+      "judge_reason": "The single claim matches the context and the reference answer.",
+      "judge_error": null,
+      "judge_cost_usd": 0.000421
+    },
+    {
+      "id": "M06",
+      "category": "multi_hop",
+      "question": "What was NVIDIA's operating margin (operating income divided by revenue) in fiscal year 2025?",
+      "expected_answer": "About 62.4% ($81,453M / $130,497M)",
+      "answerable": true,
+      "answer": "I cannot answer this question from the provided documents.",
+      "refused": true,
+      "citations": [],
+      "latency_ms": 4226.8,
+      "estimated_cost_usd": 0.002327,
+      "prompt_tokens": 2018,
+      "completion_tokens": 35,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.757
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.5649
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.5381
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.5296
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.4925
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 3,
+          "score": 0.484
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 36,
+          "score": 0.4656
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.4449
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true,
+        true
+      ],
+      "citation_ok": null,
+      "citation_valid": null,
+      "refusal_correct": null,
+      "faithfulness": null,
+      "claims_total": null,
+      "claims_supported": null,
+      "answer_correct": false,
+      "judge_reason": null,
+      "judge_error": null,
+      "judge_cost_usd": 0.0
+    },
+    {
+      "id": "M07",
+      "category": "multi_hop",
+      "question": "What share of NVIDIA's fiscal year 2025 Data Center revenue came from networking?",
+      "expected_answer": "About 11.3% ($12,990M / $115,186M)",
+      "answerable": true,
+      "answer": "I cannot answer this question from the provided documents.",
+      "refused": true,
+      "citations": [],
+      "latency_ms": 4507.8,
+      "estimated_cost_usd": 0.002382,
+      "prompt_tokens": 1956,
+      "completion_tokens": 143,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.8533
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 36,
+          "score": 0.8468
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "score": 0.8256
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "score": 0.7996
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.7891
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.7823
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.7706
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.7036
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true,
+        true
+      ],
+      "citation_ok": null,
+      "citation_valid": null,
+      "refusal_correct": null,
+      "faithfulness": null,
+      "claims_total": null,
+      "claims_supported": null,
+      "answer_correct": false,
+      "judge_reason": null,
+      "judge_error": null,
+      "judge_cost_usd": 0.0
+    },
+    {
+      "id": "M09",
+      "category": "multi_hop",
+      "question": "Which grew faster in percentage terms from fiscal year 2024 to fiscal year 2025, Automotive revenue or Gaming revenue, and by how much did each grow?",
+      "expected_answer": "Automotive grew faster: about 55.3% ($1,091M to $1,694M) versus Gaming about 8.6% ($10,447M to $11,350M)",
+      "answerable": true,
+      "answer": "Automotive revenue grew much faster – it increased about 55 % from fiscal 2024 to fiscal 2025, while Gaming revenue grew about 9 % over the same period[177440d5-3b32-4185-8cc8-95500a9dc783, p.38][177440d5-3b32-4185-8cc8-95500a9dc783, p.38].",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 4289.0,
+      "estimated_cost_usd": 0.002498,
+      "prompt_tokens": 2238,
+      "completion_tokens": 261,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.9483
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.9165
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 80,
+          "score": 0.6456
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.3742
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.3724
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 78,
+          "score": 0.2978
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.2968
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 44,
+          "score": 0.2882
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "citation_ok": false,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 3,
+      "claims_supported": 3,
+      "answer_correct": true,
+      "judge_reason": "All three factual statements are backed by the provided data and match the reference within rounding tolerance.",
+      "judge_error": null,
+      "judge_cost_usd": 0.000527
+    },
+    {
+      "id": "M10",
+      "category": "multi_hop",
+      "question": "By what percentage did NVIDIA's net income grow from fiscal year 2024 to fiscal year 2025?",
+      "expected_answer": "About 144.9% (from $29,760M to $72,880M)",
+      "answerable": true,
+      "answer": "NVIDIA’s net income grew by 145% from fiscal year 2024 to fiscal year 2025[177440d5-3b32-4185-8cc8-95500a9dc783, p.38].",
+      "refused": false,
+      "citations": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "in_context": true
+        }
+      ],
+      "latency_ms": 24920.9,
+      "estimated_cost_usd": 0.002375,
+      "prompt_tokens": 2090,
+      "completion_tokens": 97,
+      "retrieved": [
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.8501
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 79,
+          "score": 0.8208
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 42,
+          "score": 0.811
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.7851
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.7598
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 41,
+          "score": 0.7472
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 38,
+          "score": 0.6252
+        },
+        {
+          "doc_name": "177440d5-3b32-4185-8cc8-95500a9dc783",
+          "page": 11,
+          "score": 0.5585
+        }
+      ],
+      "context_recall": 1.0,
+      "evidence_found": [
+        true,
+        true
+      ],
+      "citation_ok": true,
+      "citation_valid": true,
+      "refusal_correct": null,
+      "faithfulness": 1.0,
+      "claims_total": 1,
+      "claims_supported": 1,
+      "answer_correct": true,
+      "judge_reason": "The single claim matches the context and is within acceptable rounding of the reference answer.",
+      "judge_error": null,
+      "judge_cost_usd": 0.000421
+    }
+  ]
+}

@@ -17,6 +17,7 @@ from rank_bm25 import BM25Okapi
 from src import config
 from src.db import connect, get_meta
 from src.embeddings import embed_query
+from src.query import normalize_query
 
 MODES = ("vector", "hybrid", "hybrid_rerank")
 
@@ -191,4 +192,4 @@ def get_retriever() -> Retriever:
 
 
 def retrieve(query: str, k: int = config.TOP_K, mode: str = config.RETRIEVAL_MODE) -> list[RetrievedChunk]:
-    return get_retriever().search(query, k, mode)
+    return get_retriever().search(normalize_query(query), k, mode)
