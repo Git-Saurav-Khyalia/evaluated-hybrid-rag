@@ -1,13 +1,19 @@
-"""Phase 3: automated RAG evaluation harness.
+"""Phase 3-6: automated RAG evaluation harness with CI regression gate.
 
 Usage (from the repo root):
-    python evals/run_eval.py --validate               # free: check golden evidence exists in your corpus
-    python evals/run_eval.py --smoke                  # 10-question subset (used by CI in Phase 6)
-    python evals/run_eval.py --label baseline         # full 40-question run
-    python evals/run_eval.py --label baseline --resume   # continue after rate-limit failures
+    python evals/run_eval.py --validate                 # free: check golden evidence exists in your corpus
+    python evals/run_eval.py --validate --smoke         # same, smoke questions only (used by CI)
+    python evals/run_eval.py --smoke                    # 10-question subset; enforces the CI gate
+    python evals/run_eval.py --smoke --no-gate          # same, but report only (never fails)
+    python evals/run_eval.py --label baseline           # full 40-question run
+    python evals/run_eval.py --label baseline --resume  # continue after rate-limit failures
+    python evals/run_eval.py --mode hybrid_rerank --retrieval-only   # retrieval metrics only, no Groq calls
+
+Exit codes: 0 = ok / gate passed, 1 = gate failed, 2 = incomplete run (errors, usually rate limits).
 """
 import argparse
 import json
+import os
 import re
 import sys
 import time
@@ -265,6 +271,40 @@ def print_summary(label: str, metrics: dict, by_cat: dict) -> None:
               f"{fmt(m['faithfulness']):>7} {fmt(m['citation_accuracy']):>7} {fmt(m['refusal_accuracy']):>7}")
 
 
+# ----------------------------------------------------------------------------- CI gate
+
+def check_gate(metrics: dict, retrieval_only: bool = False) -> list[str]:
+    """Regression gate. Fails closed: a missing metric counts as a failure."""
+    checks = [("context_recall", config.GATE_MIN_CONTEXT_RECALL)]
+    if not retrieval_only:
+        checks.append(("faithfulness", config.GATE_MIN_FAITHFULNESS))
+    problems = []
+    for key, floor in checks:
+        v = metrics.get(key)
+        if v is None:
+            problems.append(f"{key} unavailable (no scores were produced)")
+        elif v < floor:
+            problems.append(f"{key} {v:.3f} is below the required {floor:.2f}")
+    return problems
+
+
+def write_github_summary(tag: str, metrics: dict, gate_on: bool, failures: list[str]) -> None:
+    """Append a metrics table to the GitHub Actions job summary (no-op outside Actions)."""
+    path = os.getenv("GITHUB_STEP_SUMMARY")
+    if not path:
+        return
+    verdict = "FAILED" if failures else ("passed" if gate_on else "report only")
+    lines = [f"## Eval gate `{tag}`: {verdict}", "", "| Metric | Value |", "|---|---:|"]
+    for name, key in (("Context Recall", "context_recall"), ("Faithfulness", "faithfulness"),
+                      ("Citation Accuracy", "citation_accuracy"), ("Refusal Accuracy", "refusal_accuracy"),
+                      ("Answer Correctness", "answer_correctness"), ("p95 latency (ms)", "latency_ms_p95"),
+                      ("Cost / 1,000 queries ($)", "estimated_cost_per_1000_queries_usd")):
+        lines.append(f"| {name} | {fmt(metrics.get(key))} |")
+    lines += [""] + [f"- **{f}**" for f in failures]
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+
+
 # ----------------------------------------------------------------------------- dataset / validate
 
 def load_dataset(path: Path) -> list[dict]:
@@ -272,7 +312,7 @@ def load_dataset(path: Path) -> list[dict]:
         return json.load(f)["questions"]
 
 
-def validate(questions: list[dict]) -> int:
+def validate(questions: list[dict], full: bool = True) -> int:
     problems = []
     ids = [q["id"] for q in questions]
     if len(ids) != len(set(ids)):
@@ -282,7 +322,7 @@ def validate(questions: list[dict]) -> int:
         cats[q["category"]] = cats.get(q["category"], 0) + 1
     print(f"Dataset: {len(questions)} questions {cats}, smoke subset: "
           f"{sum(1 for q in questions if q.get('smoke'))}")
-    if len(questions) != 40 or cats.get("unanswerable") != 5:
+    if full and (len(questions) != 40 or cats.get("unanswerable") != 5):
         problems.append("expected 40 questions including exactly 5 unanswerable")
 
     conn = connect(config.DB_PATH)
@@ -332,8 +372,9 @@ def main() -> int:
     ap.add_argument("--dataset", type=Path, default=DATASET_PATH)
     ap.add_argument("--label", default=None, help="report name (defaults to the retrieval mode)")
     ap.add_argument("--mode", choices=["vector", "hybrid", "hybrid_rerank"], default=config.RETRIEVAL_MODE)
-    ap.add_argument("--retrieval-only", action="store_true",help="evaluate retrieval only (Context Recall); no generation or judge calls")
-    ap.add_argument("--smoke", action="store_true", help="run only questions flagged smoke=true")
+    ap.add_argument("--retrieval-only", action="store_true",
+                    help="evaluate retrieval only (Context Recall); no generation or judge calls")
+    ap.add_argument("--smoke", action="store_true", help="run only questions flagged smoke=true (enforces the gate)")
     ap.add_argument("--limit", type=int, default=None, help="run only the first N selected questions")
     ap.add_argument("--top-k", type=int, default=config.TOP_K)
     ap.add_argument("--no-judge", action="store_true", help="skip the LLM judge (saves API quota)")
@@ -341,6 +382,7 @@ def main() -> int:
     ap.add_argument("--resume", action="store_true", help="continue from the checkpoint of this label")
     ap.add_argument("--validate", action="store_true", help="check dataset evidence against the DB and exit")
     ap.add_argument("--ids", default=None, help="comma-separated question ids to run, e.g. M04,M06")
+    ap.add_argument("--no-gate", action="store_true", help="with --smoke: report only, never fail")
     args = ap.parse_args()
     args.label = args.label or args.mode
     if args.retrieval_only:
@@ -348,25 +390,25 @@ def main() -> int:
 
     questions = load_dataset(args.dataset)
     if args.validate:
-        return validate(questions)
+        qs = [q for q in questions if q.get("smoke")] if args.smoke else questions
+        return validate(qs, full=not args.smoke)
 
     selected = [q for q in questions if q.get("smoke")] if args.smoke else questions
     if args.limit:
         selected = selected[: args.limit]
-
     if args.ids:
         wanted = {s.strip().upper() for s in args.ids.split(",")}
         selected = [q for q in selected if q["id"] in wanted]
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     tag = (f"{args.label}{'_smoke' if args.smoke else ''}"
-        f"{'_retrieval' if args.retrieval_only else ''}{'_subset' if args.ids else ''}")
+           f"{'_retrieval' if args.retrieval_only else ''}{'_subset' if args.ids else ''}")
     ckpt = RESULTS_DIR / f"_checkpoint_{tag}.jsonl"
     if ckpt.exists() and not args.resume:
         ckpt.unlink()
     done = load_checkpoint(ckpt)
 
-    print(f"Running {len(selected)} questions | generator={config.GROQ_MODEL} mode={args.mode}"
+    print(f"Running {len(selected)} questions | generator={config.GROQ_MODEL} mode={args.mode} "
           f"judge={'off' if args.no_judge else config.JUDGE_MODEL} top_k={args.top_k}"
           + (f" | resuming, {len(done)} already done" if done else ""))
 
@@ -376,7 +418,8 @@ def main() -> int:
             records.append(done[q["id"]])
             continue
         try:
-            rec = evaluate_question(q, args.top_k, judge=not args.no_judge,mode=args.mode, retrieval_only=args.retrieval_only)
+            rec = evaluate_question(q, args.top_k, judge=not args.no_judge,
+                                    mode=args.mode, retrieval_only=args.retrieval_only)
         except Exception as e:  # rate limits etc.: not checkpointed, so --resume retries it
             errors.append((q["id"], str(e)[:200]))
             print(f"[{i}/{len(selected)}] {q['id']} ERROR: {str(e)[:150]}")
@@ -400,6 +443,9 @@ def main() -> int:
         return 2
 
     metrics, by_cat = aggregate(records)
+    gate_on = args.smoke and not args.no_gate
+    gate_failures = check_gate(metrics, args.retrieval_only) if gate_on else []
+
     conn = connect(config.DB_PATH)
     meta = {
         "label": args.label,
@@ -422,19 +468,40 @@ def main() -> int:
     }
     conn.close()
 
-    report = {"meta": meta, "metrics": metrics, "by_category": by_cat,
-              "errors": [{"id": i, "error": e} for i, e in errors], "questions": records}
+    report = {
+        "meta": meta,
+        "metrics": metrics,
+        "by_category": by_cat,
+        "gate": {
+            "enabled": gate_on,
+            "min_faithfulness": config.GATE_MIN_FAITHFULNESS,
+            "min_context_recall": config.GATE_MIN_CONTEXT_RECALL,
+            "failures": gate_failures,
+        },
+        "errors": [{"id": i, "error": e} for i, e in errors],
+        "questions": records,
+    }
     out = RESULTS_DIR / f"{tag}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
     with open(out, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2, ensure_ascii=False)
 
     print_summary(tag, metrics, by_cat)
     print(f"\nReport saved: {out}")
+    write_github_summary(tag, metrics, gate_on, gate_failures)
+
     if errors:
         print(f"\n{len(errors)} question(s) failed (usually rate limits): {[e[0] for e in errors]}")
-        print(f"Re-run with:  python evals/run_eval.py --label {args.label}"
-              f"{' --smoke' if args.smoke else ''} --resume")
+        print("Re-run the same command with --resume")
         return 2
+
+    if gate_on:
+        if gate_failures:
+            for f_ in gate_failures:
+                print(f"::error::Eval gate FAILED: {f_}")
+            print("\nGATE: FAILED")
+            return 1
+        print(f"\nGATE: passed (faithfulness >= {config.GATE_MIN_FAITHFULNESS}, "
+              f"context recall >= {config.GATE_MIN_CONTEXT_RECALL})")
     return 0
 
 

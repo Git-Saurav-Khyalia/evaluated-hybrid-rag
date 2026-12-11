@@ -18,3 +18,7 @@ evals/results/*.jsonl
 
 !evals/results/hybrid*.json
 !evals/results/phase5*.json
+
+data/ci.db
+data/ci.db-journal
+!data/sample/*.pdf

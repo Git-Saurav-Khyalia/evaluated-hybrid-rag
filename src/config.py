@@ -7,8 +7,16 @@ from dotenv import load_dotenv
 ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env")
 
-RAW_DIR = ROOT / "data" / "raw"
-DB_PATH = ROOT / "data" / "rag.db"
+def _path(env: str, default: Path) -> Path:
+    """Env-overridable path, resolved relative to the repo root (lets CI point at a fixture)."""
+    v = os.getenv(env)
+    if not v:
+        return default
+    p = Path(v)
+    return p if p.is_absolute() else ROOT / p
+
+RAW_DIR = _path("RAW_DIR", ROOT / "data" / "raw")
+DB_PATH = _path("DB_PATH", ROOT / "data" / "rag.db")
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 EMBED_MODEL = os.getenv("EMBED_MODEL", "gemini-embedding-001")
@@ -52,3 +60,8 @@ PRICE_RERANK_PER_SEARCH = float(os.getenv("PRICE_RERANK_PER_SEARCH", "0.002"))  
 TABLE_GAP_PT = float(os.getenv("TABLE_GAP_PT", "12"))     # horizontal gap (pt) that starts a new table cell
 LINE_Y_TOL = float(os.getenv("LINE_Y_TOL", "3"))          # vertical tolerance (pt) for "same line"
 MAX_TABLE_CHARS = int(os.getenv("MAX_TABLE_CHARS", "4000"))  # larger tables split by rows, header repeated
+
+# --- Phase 6: CI gate ---
+GATE_MIN_FAITHFULNESS = float(os.getenv("GATE_MIN_FAITHFULNESS", "0.85"))
+GATE_MIN_CONTEXT_RECALL = float(os.getenv("GATE_MIN_CONTEXT_RECALL", "0.80"))
+

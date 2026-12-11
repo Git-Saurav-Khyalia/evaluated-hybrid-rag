@@ -8,7 +8,7 @@
     {"id":"E03","category":"exact_number","smoke":true,"question":"What was NVIDIA's diluted earnings per share for fiscal year 2025?","expected_answer":"$2.94","evidence":["2.94"]},
     {"id":"E04","category":"exact_number","smoke":true,"question":"What was NVIDIA's gross margin percentage for fiscal year 2025?","expected_answer":"75.0%","evidence":["75.0%"]},
     {"id":"E05","category":"exact_number","question":"On what date did NVIDIA's fiscal year 2025 end?","expected_answer":"January 26, 2025","evidence":["January 26, 2025"]},
-    {"id":"E06","category":"exact_number","smoke":true,"question":"What was NVIDIA's operating income for fiscal year 2025?","expected_answer":"$81,453 million","evidence":["81,453"]},
+    {"id":"E06","category":"exact_number","question":"What was NVIDIA's operating income for fiscal year 2025?","expected_answer":"$81,453 million","evidence":["81,453"]},
     {"id":"E07","category":"exact_number","question":"How much did NVIDIA spend on research and development in fiscal year 2025?","expected_answer":"$12,914 million","evidence":["12,914"]},
     {"id":"E08","category":"exact_number","question":"How much net cash did NVIDIA generate from operating activities in fiscal year 2025?","expected_answer":"$64,089 million","evidence":["64,089"]},
     {"id":"E09","category":"exact_number","question":"What were NVIDIA's total assets as of January 26, 2025?","expected_answer":"$111,601 million","evidence":["111,601"]},

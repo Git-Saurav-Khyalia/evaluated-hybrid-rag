@@ -1,0 +1,85 @@
+name: eval-gate
+
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "evals/**"
+      - "tests/**"
+      - "data/sample/**"
+      - "requirements*.txt"
+      - ".github/workflows/eval-gate.yml"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: eval-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      # Repo variable EVAL_MODE=hybrid keeps CI off the (rate-limited) Cohere trial key.
+      EVAL_MODE: ${{ vars.EVAL_MODE || 'hybrid_rerank' }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      COHERE_API_KEY: ${{ secrets.COHERE_API_KEY }}
+      GROQ_MODEL: openai/gpt-oss-120b
+      GROQ_REASONING_EFFORT: low
+      MAX_ANSWER_TOKENS: "1500"
+      EMBED_MODEL: gemini-embedding-001
+      EMBED_DIM: "768"
+      EMBED_BATCH: "16"
+      EMBED_DELAY_SECONDS: "3"
+      TOP_K: "8"
+      HYBRID_CANDIDATES: "30"
+      RERANK_CANDIDATES: "30"
+      RAW_DIR: data/sample
+      DB_PATH: data/ci.db
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Check secrets
+        run: |
+          need="GEMINI_API_KEY GROQ_API_KEY"
+          if [ "$EVAL_MODE" = "hybrid_rerank" ]; then need="$need COHERE_API_KEY"; fi
+          missing=0
+          for v in $need; do
+            if [ -z "${!v}" ]; then echo "::error::Missing repository secret $v"; missing=1; fi
+          done
+          exit $missing
+
+      - name: Unit tests (no API calls)
+        run: python -m pytest -q
+
+      - name: Ingest CI fixture
+        run: python -m src.ingest
+
+      - name: Validate smoke evidence exists in the fixture corpus
+        run: python evals/run_eval.py --validate --smoke
+
+      - name: Run smoke eval and enforce gate
+        run: python evals/run_eval.py --smoke --mode "$EVAL_MODE" --label ci --delay 7
+
+      - name: Upload eval report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: evals/results/*.json
+          if-no-files-found: ignore
